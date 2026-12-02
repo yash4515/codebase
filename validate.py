@@ -35,6 +35,7 @@ class TaskValidation:
     base_commit: str
     release: str
     has_solution_patch: bool
+    patch_path: str | None
     pre_patch: CheckResult
     post_patch: CheckResult
     regression: CheckResult
@@ -87,8 +88,9 @@ def validate_task(slug: str, param_type: str, repo: Path, tasks_dir: Path) -> Ta
         raise FileNotFoundError(f"Missing feature tests directory: {tests_dir}")
 
     rel_tests = tests_dir.relative_to(ROOT).as_posix()
-    feature_cmd = [sys.executable, "-m", "pytest", "-p", "no:asyncio", "-q", str(tests_dir)]
-    feature_cmd_display = f"PYTHONPATH=<click>/src python -m pytest -p no:asyncio -q {rel_tests}"
+    rel_patch = patch_file.relative_to(ROOT).as_posix() if patch_file.exists() else None
+    feature_cmd = [sys.executable, "-m", "pytest", "-p", "no:asyncio", "--tb=line", "-q", str(tests_dir)]
+    feature_cmd_display = f"PYTHONPATH=<click>/src python -m pytest -p no:asyncio --tb=line -q {rel_tests}"
     regression_cmd = [sys.executable, "-m", "pytest", "-p", "no:asyncio", "-q"]
     regression_cmd_display = "PYTHONPATH=src python -m pytest -p no:asyncio -q"
 
@@ -128,6 +130,7 @@ def validate_task(slug: str, param_type: str, repo: Path, tasks_dir: Path) -> Ta
                 base_commit=COMMIT,
                 release=RELEASE,
                 has_solution_patch=False,
+                patch_path=None,
                 pre_patch=pre_check,
                 post_patch=CheckResult(**{**asdict(pending), "name": "post_patch_feature_tests"}),
                 regression=CheckResult(**{**asdict(pending), "name": "click_regression_suite"}),
@@ -176,6 +179,7 @@ def validate_task(slug: str, param_type: str, repo: Path, tasks_dir: Path) -> Ta
             base_commit=COMMIT,
             release=RELEASE,
             has_solution_patch=True,
+            patch_path=rel_patch,
             pre_patch=pre_check,
             post_patch=post_check,
             regression=reg_check,
@@ -242,11 +246,32 @@ def _render_summary_markdown(results: list[TaskValidation], generated_at: str) -
         "| --- | --- | --- | --- | --- | --- | --- |",
     ]
     for r in results:
-        patch_col = "yes" if r.has_solution_patch else "no"
+        patch_col = f"`{r.patch_path}`" if r.patch_path else "_missing_"
+        pre_col = f"`{r.pre_patch.status}` ({r.pre_patch.summary})"
+        post_col = (
+            f"`{r.post_patch.status}` ({r.post_patch.summary})"
+            if r.has_solution_patch
+            else f"`{r.post_patch.status}`"
+        )
+        reg_col = (
+            f"`{r.regression.status}` ({r.regression.summary})"
+            if r.has_solution_patch
+            else f"`{r.regression.status}`"
+        )
         lines.append(
             f"| `{r.task_id}` | `click.{r.param_type}` | {patch_col} | "
-            f"`{r.pre_patch.status}` | `{r.post_patch.status}` | `{r.regression.status}` | **{r.overall_status}** |"
+            f"{pre_col} | {post_col} | {reg_col} | **{r.overall_status}** |"
         )
+    lines.extend(
+        [
+            "",
+            "## Reproduction & Harbor Commands",
+            "",
+            "- **Validate all tasks:** `python validate.py`",
+            "- **Validate one task:** `python validate.py --task <slug>`",
+            "- **Run feature tests directly (Harbor container):** `python -m pytest -p no:asyncio -q tasks/<slug>/tests`",
+        ]
+    )
     return "\n".join(lines) + "\n"
 
 

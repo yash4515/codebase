@@ -25,6 +25,8 @@ def runner():
         ("120s", 120),
         ("00h00m00s", 0),
         ("1h90m100s", 9100),
+        pytest.param("0" * 4500 + "1s", 1, id="long-leading-zeroes"),
+        pytest.param("1" + "0" * 4500 + "m", 60 * 10**4500, id="long-minute-count"),
     ],
 )
 def test_duration_seconds_valid(raw, expected):

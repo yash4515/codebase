@@ -11,7 +11,7 @@ index a34ab02..7fa1736 100644
  from .types import FLOAT as FLOAT
  from .types import FloatRange as FloatRange
 diff --git a/src/click/types.py b/src/click/types.py
-index b6e98a9..65ff04f 100644
+index b6e98a9..43eb814 100644
 --- a/src/click/types.py
 +++ b/src/click/types.py
 @@ -4,6 +4,7 @@ import abc
@@ -22,7 +22,7 @@ index b6e98a9..65ff04f 100644
  import stat
  import sys
  import typing as t
-@@ -590,6 +591,48 @@ class DateTime(ParamType[datetime]):
+@@ -590,6 +591,52 @@ class DateTime(ParamType[datetime]):
          return "DateTime"
  
  
@@ -53,9 +53,13 @@ index b6e98a9..65ff04f 100644
 +        elif isinstance(value, str) and value:
 +            match = _DURATION_RE.fullmatch(value)
 +            if match is not None:
-+                hours = int(match.group("hours") or 0)
-+                minutes = int(match.group("minutes") or 0)
-+                seconds = int(match.group("seconds") or 0)
++                # Decimal parses long strings exactly, including padded components,
++                # without changing the interpreter's integer-string conversion limit.
++                from decimal import Decimal
++
++                hours, minutes, seconds = (
++                    int(Decimal(component)) for component in match.groups(default="0")
++                )
 +                return hours * 3600 + minutes * 60 + seconds
 +
 +        self.fail(

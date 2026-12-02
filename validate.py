@@ -65,6 +65,24 @@ def _extract_pytest_summary(output: str) -> str:
     return output.strip().splitlines()[-1] if output.strip() else "no output"
 
 
+def _feature_cases(report: Path, outcome: str) -> set[str]:
+    if not report.exists():
+        return set()
+    evidence = json.loads(report.read_text(encoding="utf-8"))
+    cases = evidence["cases"]
+    if evidence["errors"] or any(result != outcome for result in cases.values()):
+        return set()
+    return set(cases)
+
+
+def _baseline_status(exit_code: int, missing_feature_cases: set[str]) -> str:
+    if exit_code == 0:
+        return "UNEXPECTED_PASS"
+    if exit_code == 1 and missing_feature_cases:
+        return "FAIL_AS_EXPECTED"
+    return "FAIL"
+
+
 def _verify_baseline(repo: Path) -> None:
     if not repo.exists():
         raise FileNotFoundError(
@@ -90,7 +108,11 @@ def validate_task(slug: str, param_type: str, repo: Path, tasks_dir: Path) -> Ta
     rel_tests = tests_dir.relative_to(ROOT).as_posix()
     rel_patch = patch_file.relative_to(ROOT).as_posix() if patch_file.exists() else None
     feature_cmd = [sys.executable, "-m", "pytest", "-p", "no:asyncio", "--tb=line", "-q", str(tests_dir)]
-    feature_cmd_display = f"PYTHONPATH=<click>/src python -m pytest -p no:asyncio --tb=line -q {rel_tests}"
+    feature_cmd += ["-p", "feature_evidence", "--feature-type", param_type]
+    feature_cmd_display = (
+        f"PYTHONPATH=<click>/src python -m pytest -p no:asyncio --tb=line -q {rel_tests} "
+        f"-p feature_evidence --feature-type {param_type}"
+    )
     regression_cmd = [sys.executable, "-m", "pytest", "-p", "no:asyncio", "-q"]
     regression_cmd_display = "PYTHONPATH=src python -m pytest -p no:asyncio -q"
 
@@ -102,16 +124,21 @@ def validate_task(slug: str, param_type: str, repo: Path, tasks_dir: Path) -> Ta
             raise RuntimeError(f"Failed to create git worktree: {wt_add.stderr}")
 
         # 1. Pre-patch: feature tests MUST FAIL on clean baseline
-        pre_proc = _run(feature_cmd, cwd=ROOT, pythonpath=worktree / "src")
+        pre_report = tmp_root / "baseline.json"
+        pre_proc = _run(
+            [*feature_cmd, "--feature-evidence", str(pre_report)],
+            cwd=ROOT, pythonpath=worktree / "src",
+        )
         pre_out = (pre_proc.stdout + "\n" + pre_proc.stderr).strip()
-        pre_status = "FAIL_AS_EXPECTED" if pre_proc.returncode != 0 else "UNEXPECTED_PASS"
+        baseline_cases = _feature_cases(pre_report, "missing-feature")
+        pre_status = _baseline_status(pre_proc.returncode, baseline_cases)
         pre_check = CheckResult(
             name="pre_patch_feature_tests",
             status=pre_status,
             exit_code=pre_proc.returncode,
-            command=feature_cmd_display,
+            command=f"{feature_cmd_display} --feature-evidence baseline.json",
             summary=_extract_pytest_summary(pre_out),
-            output=pre_out,
+            output=pre_out.replace(str(worktree), "<click>"),
         )
 
         if not patch_file.exists():
@@ -143,14 +170,20 @@ def validate_task(slug: str, param_type: str, repo: Path, tasks_dir: Path) -> Ta
             raise RuntimeError(f"git apply failed for {patch_file}: {apply_proc.stderr}")
 
         # 2. Post-patch: feature tests MUST PASS
-        post_proc = _run(feature_cmd, cwd=ROOT, pythonpath=worktree / "src")
+        post_report = tmp_root / "patched.json"
+        post_proc = _run(
+            [*feature_cmd, "--feature-evidence", str(post_report)],
+            cwd=ROOT, pythonpath=worktree / "src",
+        )
         post_out = (post_proc.stdout + "\n" + post_proc.stderr).strip()
-        post_status = "PASS" if post_proc.returncode == 0 else "FAIL"
+        post_cases = _feature_cases(post_report, "passed")
+        same_tests_passed = bool(post_cases) and post_cases == baseline_cases
+        post_status = "PASS" if post_proc.returncode == 0 and same_tests_passed else "FAIL"
         post_check = CheckResult(
             name="post_patch_feature_tests",
             status=post_status,
             exit_code=post_proc.returncode,
-            command=feature_cmd_display,
+            command=f"{feature_cmd_display} --feature-evidence patched.json",
             summary=_extract_pytest_summary(post_out),
             output=post_out,
         )

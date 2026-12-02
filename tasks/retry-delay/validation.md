@@ -1,6 +1,6 @@
 # Validation Report: `retry-delay` (`click.DurationSeconds`)
 
-- **Generated (UTC):** 2026-12-02T09:14:56Z
+- **Generated (UTC):** 2026-12-02T09:48:28Z
 - **Click Version / Commit:** `8.5.1` (`cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`)
 - **Solution Patch Present:** `True`
 - **Overall Status:** **PASSED**
@@ -9,57 +9,101 @@
 
 | Check | Status | Exit Code | Summary |
 | --- | --- | --- | --- |
-| Pre-patch feature tests | `FAIL_AS_EXPECTED` | `1` | 40 failed in 0.46s |
-| Post-patch feature tests | `PASS` | `0` | 40 passed in 0.09s |
-| Click regression suite | `PASS` | `0` | 2399 passed, 108 skipped, 31000 deselected, 1 xfailed in 10.37s |
+| Pre-patch feature tests | `FAIL_AS_EXPECTED` | `1` | 42 failed in 0.41s |
+| Post-patch feature tests | `PASS` | `0` | 42 passed in 0.16s |
+| Click regression suite | `PASS` | `0` | 2400 passed, 107 skipped, 31000 deselected, 1 xfailed in 15.99s |
 
 ## Recorded Outputs
 
 ### 1. Pre-patch Feature Tests (Baseline)
-Command: `PYTHONPATH=<click>/src python -m pytest -p no:asyncio --tb=line -q tasks/retry-delay/tests`
+Command: `PYTHONPATH=<click>/src python -m pytest -p no:asyncio --tb=line -q tasks/retry-delay/tests -p feature_evidence --feature-type DurationSeconds --feature-evidence baseline.json`
 ```text
-FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF                                 [100%]
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF                               [100%]
 ================================== FAILURES ===================================
-C:\Users\ASUS\AppData\Local\Temp\click-val-retry-delay-6orubql1\click\src\click\__init__.py:144: AttributeError: DurationSeconds
-C:\Users\ASUS\AppData\Local\Temp\click-val-retry-delay-6orubql1\click\src\click\__init__.py:144: AttributeError: DurationSeconds
-C:\Users\ASUS\AppData\Local\Temp\click-val-retry-delay-6orubql1\click\src\click\__init__.py:144: AttributeError: DurationSeconds
-C:\Users\ASUS\AppData\Local\Temp\click-val-retry-delay-6orubql1\click\src\click\__init__.py:144: AttributeError: DurationSeconds
-C:\Users\ASUS\AppData\Local\Temp\click-val-retry-delay-6orubql1\click\src\click\__init__.py:144: AttributeError: DurationSeconds
-C:\Users\ASUS\AppData\Local\Temp\click-val-retry-delay-6orubql1\click\src\click\__init__.py:144: AttributeError: DurationSeconds
-C:\Users\ASUS\AppData\Local\Temp\click-val-retry-delay-6orubql1\click\src\click\__init__.py:144: AttributeError: DurationSeconds
-C:\Users\ASUS\AppData\Local\Temp\click-val-retry-delay-6orubql1\click\src\click\__init__.py:144: AttributeError: DurationSeconds
-C:\Users\ASUS\AppData\Local\Temp\click-val-retry-delay-6orubql1\click\src\click\__init__.py:144: AttributeError: DurationSeconds
-C:\Users\ASUS\AppData\Local\Temp\click-val-retry-delay-6orubql1\click\src\click\__init__.py:144: AttributeError: DurationSeconds
-C:\Users\ASUS\AppData\Local\Temp\click-val-retry-delay-6orubql1\click\src\click\__init__.py:144: AttributeError: DurationSeconds
-C:\Users\ASUS\AppData\Local\Temp\click-val-retry-delay-6orubql1\click\src\click\__init__.py:144: AttributeError: DurationSeconds
-C:\Users\ASUS\AppData\Local\Temp\click-val-retry-delay-6orubql1\click\src\click\__init__.py:144: AttributeError: DurationSeconds
-C:\Users\ASUS\AppData\Local\Temp\click-val-retry-delay-6orubql1\click\src\click\__init__.py:144: AttributeError: DurationSeconds
-C:\Users\ASUS\AppData\Local\Temp\click-val-retry-delay-6orubql1\click\src\click\__init__.py:144: AttributeError: DurationSeconds
-C:\Users\ASUS\AppData\Local\Temp\click-val-retry-delay-6orubql1\click\src\click\__init__.py:144: AttributeError: DurationSeconds
-C:\Users\ASUS\AppData\Local\Temp\click-val-retry-delay-6orubql1\click\src\click\__init__.py:144: AttributeError: DurationSeconds
-C:\Users\ASUS\AppData\Local\Temp\click-val-retry-delay-6orubql1\click\src\click\__init__.py:144: AttributeError: DurationSeconds
-C:\Users\ASUS\AppData\Local\Temp\click-val-retry-delay-6orubql1\click\src\click\__init__.py:144: AttributeError: DurationSeconds
-C:\Users\ASUS\AppData\Local\Temp\click-val-retry-delay-6orubql1\click\src\click\__init__.py:144: AttributeError: DurationSeconds
-C:\Users\ASUS\AppData\Local\Temp\click-val-retry-delay-6orubql1\click\src\click\__init__.py:144: AttributeError: DurationSeconds
-C:\Users\ASUS\AppData\Local\Temp\click-val-retry-delay-6orubql1\click\src\click\__init__.py:144: AttributeError: DurationSeconds
-C:\Users\ASUS\AppData\Local\Temp\click-val-retry-delay-6orubql1\click\src\click\__init__.py:144: AttributeError: DurationSeconds
-C:\Users\ASUS\AppData\Local\Temp\click-val-retry-delay-6orubql1\click\src\click\__init__.py:144: AttributeError: DurationSeconds
-C:\Users\ASUS\AppData\Local\Temp\click-val-retry-delay-6orubql1\click\src\click\__init__.py:144: AttributeError: DurationSeconds
-C:\Users\ASUS\AppData\Local\Temp\click-val-retry-delay-6orubql1\click\src\click\__init__.py:144: AttributeError: DurationSeconds
-C:\Users\ASUS\AppData\Local\Temp\click-val-retry-delay-6orubql1\click\src\click\__init__.py:144: AttributeError: DurationSeconds
-C:\Users\ASUS\AppData\Local\Temp\click-val-retry-delay-6orubql1\click\src\click\__init__.py:144: AttributeError: DurationSeconds
-C:\Users\ASUS\AppData\Local\Temp\click-val-retry-delay-6orubql1\click\src\click\__init__.py:144: AttributeError: DurationSeconds
-C:\Users\ASUS\AppData\Local\Temp\click-val-retry-delay-6orubql1\click\src\click\__init__.py:144: AttributeError: DurationSeconds
-C:\Users\ASUS\AppData\Local\Temp\click-val-retry-delay-6orubql1\click\src\click\__init__.py:144: AttributeError: DurationSeconds
-C:\Users\ASUS\AppData\Local\Temp\click-val-retry-delay-6orubql1\click\src\click\__init__.py:144: AttributeError: DurationSeconds
-C:\Users\ASUS\AppData\Local\Temp\click-val-retry-delay-6orubql1\click\src\click\__init__.py:144: AttributeError: DurationSeconds
-C:\Users\ASUS\AppData\Local\Temp\click-val-retry-delay-6orubql1\click\src\click\__init__.py:144: AttributeError: DurationSeconds
-C:\Users\ASUS\AppData\Local\Temp\click-val-retry-delay-6orubql1\click\src\click\__init__.py:144: AttributeError: DurationSeconds
-C:\Users\ASUS\AppData\Local\Temp\click-val-retry-delay-6orubql1\click\src\click\__init__.py:144: AttributeError: DurationSeconds
-C:\Users\ASUS\AppData\Local\Temp\click-val-retry-delay-6orubql1\click\src\click\__init__.py:144: AttributeError: DurationSeconds
-C:\Users\ASUS\AppData\Local\Temp\click-val-retry-delay-6orubql1\click\src\click\__init__.py:144: AttributeError: DurationSeconds
-C:\Users\ASUS\AppData\Local\Temp\click-val-retry-delay-6orubql1\click\src\click\__init__.py:144: AttributeError: DurationSeconds
-C:\Users\ASUS\AppData\Local\Temp\click-val-retry-delay-6orubql1\click\src\click\__init__.py:144: AttributeError: DurationSeconds
+E   AttributeError: DurationSeconds
+<click>\src\click\__init__.py:144: AttributeError: DurationSeconds
+E   AttributeError: DurationSeconds
+<click>\src\click\__init__.py:144: AttributeError: DurationSeconds
+E   AttributeError: DurationSeconds
+<click>\src\click\__init__.py:144: AttributeError: DurationSeconds
+E   AttributeError: DurationSeconds
+<click>\src\click\__init__.py:144: AttributeError: DurationSeconds
+E   AttributeError: DurationSeconds
+<click>\src\click\__init__.py:144: AttributeError: DurationSeconds
+E   AttributeError: DurationSeconds
+<click>\src\click\__init__.py:144: AttributeError: DurationSeconds
+E   AttributeError: DurationSeconds
+<click>\src\click\__init__.py:144: AttributeError: DurationSeconds
+E   AttributeError: DurationSeconds
+<click>\src\click\__init__.py:144: AttributeError: DurationSeconds
+E   AttributeError: DurationSeconds
+<click>\src\click\__init__.py:144: AttributeError: DurationSeconds
+E   AttributeError: DurationSeconds
+<click>\src\click\__init__.py:144: AttributeError: DurationSeconds
+E   AttributeError: DurationSeconds
+<click>\src\click\__init__.py:144: AttributeError: DurationSeconds
+E   AttributeError: DurationSeconds
+<click>\src\click\__init__.py:144: AttributeError: DurationSeconds
+E   AttributeError: DurationSeconds
+<click>\src\click\__init__.py:144: AttributeError: DurationSeconds
+E   AttributeError: DurationSeconds
+<click>\src\click\__init__.py:144: AttributeError: DurationSeconds
+E   AttributeError: DurationSeconds
+<click>\src\click\__init__.py:144: AttributeError: DurationSeconds
+E   AttributeError: DurationSeconds
+<click>\src\click\__init__.py:144: AttributeError: DurationSeconds
+E   AttributeError: DurationSeconds
+<click>\src\click\__init__.py:144: AttributeError: DurationSeconds
+E   AttributeError: DurationSeconds
+<click>\src\click\__init__.py:144: AttributeError: DurationSeconds
+E   AttributeError: DurationSeconds
+<click>\src\click\__init__.py:144: AttributeError: DurationSeconds
+E   AttributeError: DurationSeconds
+<click>\src\click\__init__.py:144: AttributeError: DurationSeconds
+E   AttributeError: DurationSeconds
+<click>\src\click\__init__.py:144: AttributeError: DurationSeconds
+E   AttributeError: DurationSeconds
+<click>\src\click\__init__.py:144: AttributeError: DurationSeconds
+E   AttributeError: DurationSeconds
+<click>\src\click\__init__.py:144: AttributeError: DurationSeconds
+E   AttributeError: DurationSeconds
+<click>\src\click\__init__.py:144: AttributeError: DurationSeconds
+E   AttributeError: DurationSeconds
+<click>\src\click\__init__.py:144: AttributeError: DurationSeconds
+E   AttributeError: DurationSeconds
+<click>\src\click\__init__.py:144: AttributeError: DurationSeconds
+E   AttributeError: DurationSeconds
+<click>\src\click\__init__.py:144: AttributeError: DurationSeconds
+E   AttributeError: DurationSeconds
+<click>\src\click\__init__.py:144: AttributeError: DurationSeconds
+E   AttributeError: DurationSeconds
+<click>\src\click\__init__.py:144: AttributeError: DurationSeconds
+E   AttributeError: DurationSeconds
+<click>\src\click\__init__.py:144: AttributeError: DurationSeconds
+E   AttributeError: DurationSeconds
+<click>\src\click\__init__.py:144: AttributeError: DurationSeconds
+E   AttributeError: DurationSeconds
+<click>\src\click\__init__.py:144: AttributeError: DurationSeconds
+E   AttributeError: DurationSeconds
+<click>\src\click\__init__.py:144: AttributeError: DurationSeconds
+E   AttributeError: DurationSeconds
+<click>\src\click\__init__.py:144: AttributeError: DurationSeconds
+E   AttributeError: DurationSeconds
+<click>\src\click\__init__.py:144: AttributeError: DurationSeconds
+E   AttributeError: DurationSeconds
+<click>\src\click\__init__.py:144: AttributeError: DurationSeconds
+E   AttributeError: DurationSeconds
+<click>\src\click\__init__.py:144: AttributeError: DurationSeconds
+E   AttributeError: DurationSeconds
+<click>\src\click\__init__.py:144: AttributeError: DurationSeconds
+E   AttributeError: DurationSeconds
+<click>\src\click\__init__.py:144: AttributeError: DurationSeconds
+E   AttributeError: DurationSeconds
+<click>\src\click\__init__.py:144: AttributeError: DurationSeconds
+E   AttributeError: DurationSeconds
+<click>\src\click\__init__.py:144: AttributeError: DurationSeconds
+E   AttributeError: DurationSeconds
+<click>\src\click\__init__.py:144: AttributeError: DurationSeconds
 =========================== short test summary info ===========================
 FAILED tasks/retry-delay/tests/test_DurationSeconds.py::test_duration_seconds_valid[1h2m3s-3723]
 FAILED tasks/retry-delay/tests/test_DurationSeconds.py::test_duration_seconds_valid[02m-120]
@@ -74,6 +118,8 @@ FAILED tasks/retry-delay/tests/test_DurationSeconds.py::test_duration_seconds_va
 FAILED tasks/retry-delay/tests/test_DurationSeconds.py::test_duration_seconds_valid[120s-120]
 FAILED tasks/retry-delay/tests/test_DurationSeconds.py::test_duration_seconds_valid[00h00m00s-0]
 FAILED tasks/retry-delay/tests/test_DurationSeconds.py::test_duration_seconds_valid[1h90m100s-9100]
+FAILED tasks/retry-delay/tests/test_DurationSeconds.py::test_duration_seconds_valid[long-leading-zeroes]
+FAILED tasks/retry-delay/tests/test_DurationSeconds.py::test_duration_seconds_valid[long-minute-count]
 FAILED tasks/retry-delay/tests/test_DurationSeconds.py::test_duration_seconds_none
 FAILED tasks/retry-delay/tests/test_DurationSeconds.py::test_duration_seconds_invalid[]
 FAILED tasks/retry-delay/tests/test_DurationSeconds.py::test_duration_seconds_invalid[1s2m]
@@ -101,14 +147,14 @@ FAILED tasks/retry-delay/tests/test_DurationSeconds.py::test_duration_seconds_in
 FAILED tasks/retry-delay/tests/test_DurationSeconds.py::test_duration_seconds_invalid[1.5h]
 FAILED tasks/retry-delay/tests/test_DurationSeconds.py::test_duration_seconds_invalid[1_0s]
 FAILED tasks/retry-delay/tests/test_DurationSeconds.py::test_duration_seconds_cli
-40 failed in 0.46s
+42 failed in 0.41s
 ```
 
 ### 2. Post-patch Feature Tests
-Command: `PYTHONPATH=<click>/src python -m pytest -p no:asyncio --tb=line -q tasks/retry-delay/tests`
+Command: `PYTHONPATH=<click>/src python -m pytest -p no:asyncio --tb=line -q tasks/retry-delay/tests -p feature_evidence --feature-type DurationSeconds --feature-evidence patched.json`
 ```text
-........................................                                 [100%]
-40 passed in 0.09s
+..........................................                               [100%]
+42 passed in 0.16s
 ```
 
 ### 3. Click Regression Suite (Post-patch)
@@ -140,7 +186,7 @@ Command: `PYTHONPATH=src python -m pytest -p no:asyncio -q`
 ........................................................................ [ 68%]
 ........................................................................ [ 71%]
 .........ssss.ssssss.................................................... [ 74%]
-..........................s.s........................................... [ 77%]
+............................s........................................... [ 77%]
 ........ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss.. [ 80%]
 .........................................sssss...sssss.................. [ 83%]
 ........................................................................ [ 86%]
@@ -149,5 +195,5 @@ Command: `PYTHONPATH=src python -m pytest -p no:asyncio -q`
 ........................................................................ [ 94%]
 ........................................................................ [ 97%]
 ............................................................             [100%]
-2399 passed, 108 skipped, 31000 deselected, 1 xfailed in 10.37s
+2400 passed, 107 skipped, 31000 deselected, 1 xfailed in 15.99s
 ```

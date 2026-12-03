@@ -1,0 +1,43 @@
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -56,6 +56,7 @@
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
++from .types import ColumnProjection as ColumnProjection
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -588,6 +588,30 @@
+ 
+     def __repr__(self) -> str:
+         return "DateTime"
++
++
++class ColumnProjection(ParamType[list[str]]):
++    """Apply ordered additions and removals to a report column list."""
++
++    name = "column projection"
++
++    def convert(self, value, param, ctx):
++        import re
++
++        if isinstance(value, list):
++            return list(value)
++        if not isinstance(value, str):
++            self.fail("Expected a column selection.", param, ctx)
++        selected = {}
++        for token in value.split(","):
++            name = token.removeprefix("-")
++            if not re.fullmatch(r"[a-z][a-z0-9_]*", name):
++                self.fail(f"Invalid column token {token!r}.", param, ctx)
++            if token.startswith("-"):
++                selected.pop(name, None)
++            else:
++                selected[name] = None
++        return list(selected)
+ 
+ 
+ class _NumberParamTypeBase(

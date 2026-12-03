@@ -1,0 +1,22 @@
+class ColumnProjection(ParamType[list[str]]):
+    """Apply ordered additions and removals to a report column list."""
+
+    name = "column projection"
+
+    def convert(self, value, param, ctx):
+        import re
+
+        if isinstance(value, list):
+            return list(value)
+        if not isinstance(value, str):
+            self.fail("Expected a column selection.", param, ctx)
+        selected = {}
+        for token in value.split(","):
+            name = token.removeprefix("-")
+            if not re.fullmatch(r"[a-z][a-z0-9_]*", name):
+                self.fail(f"Invalid column token {token!r}.", param, ctx)
+            if token.startswith("-"):
+                selected.pop(name, None)
+            else:
+                selected[name] = None
+        return list(selected)

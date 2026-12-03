@@ -1,0 +1,19 @@
+[
+  "test_LabelMap.py::test_label_map_valid[env=prod-expected0]",
+  "test_LabelMap.py::test_label_map_valid[ A = 1 , a=x=y-expected1]",
+  "test_LabelMap.py::test_label_map_valid[_x2=hello world-expected2]",
+  "test_LabelMap.py::test_label_map_valid[tier=web,region=us-east-1-expected3]",
+  "test_LabelMap.py::test_label_map_none",
+  "test_LabelMap.py::test_label_map_invalid[]",
+  "test_LabelMap.py::test_label_map_invalid[env]",
+  "test_LabelMap.py::test_label_map_invalid[a=1, a =2]",
+  "test_LabelMap.py::test_label_map_invalid[a= ]",
+  "test_LabelMap.py::test_label_map_invalid[a=]",
+  "test_LabelMap.py::test_label_map_invalid[=val]",
+  "test_LabelMap.py::test_label_map_invalid[7k=z]",
+  "test_LabelMap.py::test_label_map_invalid[a=x,]",
+  "test_LabelMap.py::test_label_map_invalid[,a=x]",
+  "test_LabelMap.py::test_label_map_invalid[\\xf1=x]",
+  "test_LabelMap.py::test_label_map_invalid[a-b=1]",
+  "test_LabelMap.py::test_label_map_cli"
+]

@@ -1,0 +1,21 @@
+class PortSpan(ParamType[tuple[int, int]]):
+    """Convert a single port or inclusive interval to a pair of endpoints."""
+
+    name = "port span"
+
+    def convert(self, value, param, ctx):
+        import re
+
+        if isinstance(value, tuple) and len(value) == 2:
+            low, high = value
+        else:
+            match = re.fullmatch(r"([0-9]+)(?:\.\.([0-9]+))?", value) if isinstance(value, str) else None
+            if match is None:
+                self.fail("Expected PORT or LOW..HIGH.", param, ctx)
+            bounds = [text.lstrip("0") or "0" for text in (match[1], match[2] or match[1])]
+            if any(len(text) > 5 for text in bounds):
+                self.fail("Port exceeds 65535.", param, ctx)
+            low, high = map(int, bounds)
+        if type(low) is not int or type(high) is not int or not 1 <= low <= high <= 65535:
+            self.fail("Expected ascending ports between 1 and 65535.", param, ctx)
+        return low, high

@@ -1,0 +1,43 @@
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -56,6 +56,7 @@
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
++from .types import LabelMap as LabelMap
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -588,6 +588,30 @@
+ 
+     def __repr__(self) -> str:
+         return "DateTime"
++
++
++class LabelMap(ParamType[dict[str, str]]):
++    """Parse deployment labels, preserving case and embedded equals signs."""
++
++    name = "deployment labels"
++
++    def convert(self, value, param, ctx):
++        import re
++
++        if isinstance(value, dict):
++            return value.copy()
++        if not isinstance(value, str):
++            self.fail("Expected comma-separated labels.", param, ctx)
++        result = {}
++        for token in value.split(","):
++            key, equal, label = token.partition("=")
++            key, label = key.strip(), label.strip()
++            if not equal or not label or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", key):
++                self.fail(f"Invalid label {token!r}.", param, ctx)
++            if key in result:
++                self.fail(f"Duplicate key {key!r}.", param, ctx)
++            result[key] = label
++        return result
+ 
+ 
+ class _NumberParamTypeBase(

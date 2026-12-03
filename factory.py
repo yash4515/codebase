@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 
 from profiles import PROFILES, Profile
+from packaging_inputs import package_files
 
 
 ROOT = Path(__file__).resolve().parent
@@ -74,6 +75,7 @@ def generate(repo: Path, output: Path, selected: list[Profile]) -> None:
         if profile.name in public_api:
             raise ValueError(f"{profile.name} already appears in the baseline public API.")
         task = output / profile.slug
+        files.update({task / name: text for name, text in package_files(ROOT, repo, profile).items()})
         files[task / "instruction.md"] = instructions(profile)
         files[task / "task.toml"] = (
             'schema_version = "1.4"\n\n[metadata]\n'
@@ -96,7 +98,7 @@ def generate(repo: Path, output: Path, selected: list[Profile]) -> None:
 def main() -> None:
     cli = argparse.ArgumentParser(description=__doc__)
     commands = cli.add_subparsers(dest="command", required=True)
-    command = commands.add_parser("generate", help="write instructions and baseline metadata")
+    command = commands.add_parser("generate", help="build complete Harbor task packages")
     command.add_argument("--repo", type=Path, default=ROOT / "upstream" / "click")
     command.add_argument("--out", type=Path, default=ROOT / "tasks")
     command.add_argument("--task", choices=[p.slug for p in PROFILES], help="generate one task (default: all five)")

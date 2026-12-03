@@ -1,0 +1,42 @@
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -56,6 +56,7 @@
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
++from .types import WeekdaySchedule as WeekdaySchedule
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -588,6 +588,29 @@
+ 
+     def __repr__(self) -> str:
+         return "DateTime"
++
++
++class WeekdaySchedule(ParamType[list[str]]):
++    """Expand a comma-separated schedule in first-seen order."""
++
++    name = "weekday schedule"
++    days = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
++
++    def convert(self, value, param, ctx):
++        if isinstance(value, list) and all(day in self.days for day in value):
++            return list(dict.fromkeys(value))
++        if not isinstance(value, str):
++            self.fail("Expected a weekday schedule.", param, ctx)
++        result = {}
++        for token in value.split(","):
++            start, dash, end = token.partition("-")
++            if start not in self.days or (dash and end not in self.days):
++                self.fail(f"Invalid weekday range {token!r}.", param, ctx)
++            first = self.days.index(start)
++            count = (self.days.index(end) - first) % 7 + 1 if dash else 1
++            for offset in range(count):
++                result[self.days[(first + offset) % 7]] = None
++        return list(result)
+ 
+ 
+ class _NumberParamTypeBase(

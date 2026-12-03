@@ -1,0 +1,23 @@
+[
+  "test_ColumnProjection.py::test_column_projection_valid[id,name,-id,id-expected0]",
+  "test_ColumnProjection.py::test_column_projection_valid[id,id-expected1]",
+  "test_ColumnProjection.py::test_column_projection_valid[-x-expected2]",
+  "test_ColumnProjection.py::test_column_projection_valid[a1,-a1-expected3]",
+  "test_ColumnProjection.py::test_column_projection_valid[-x,first_col-expected4]",
+  "test_ColumnProjection.py::test_column_projection_valid[a,b,c,-b-expected5]",
+  "test_ColumnProjection.py::test_column_projection_none",
+  "test_ColumnProjection.py::test_column_projection_invalid[]",
+  "test_ColumnProjection.py::test_column_projection_invalid[a,]",
+  "test_ColumnProjection.py::test_column_projection_invalid[,a]",
+  "test_ColumnProjection.py::test_column_projection_invalid[a,,b]",
+  "test_ColumnProjection.py::test_column_projection_invalid[A]",
+  "test_ColumnProjection.py::test_column_projection_invalid[-]",
+  "test_ColumnProjection.py::test_column_projection_invalid[a, b]",
+  "test_ColumnProjection.py::test_column_projection_invalid[ a]",
+  "test_ColumnProjection.py::test_column_projection_invalid[a ]",
+  "test_ColumnProjection.py::test_column_projection_invalid[0x]",
+  "test_ColumnProjection.py::test_column_projection_invalid[--x]",
+  "test_ColumnProjection.py::test_column_projection_invalid[-A]",
+  "test_ColumnProjection.py::test_column_projection_invalid[_col]",
+  "test_ColumnProjection.py::test_column_projection_cli"
+]

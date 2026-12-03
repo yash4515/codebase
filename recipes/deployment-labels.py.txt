@@ -1,0 +1,22 @@
+class LabelMap(ParamType[dict[str, str]]):
+    """Parse deployment labels, preserving case and embedded equals signs."""
+
+    name = "deployment labels"
+
+    def convert(self, value, param, ctx):
+        import re
+
+        if isinstance(value, dict):
+            return value.copy()
+        if not isinstance(value, str):
+            self.fail("Expected comma-separated labels.", param, ctx)
+        result = {}
+        for token in value.split(","):
+            key, equal, label = token.partition("=")
+            key, label = key.strip(), label.strip()
+            if not equal or not label or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", key):
+                self.fail(f"Invalid label {token!r}.", param, ctx)
+            if key in result:
+                self.fail(f"Duplicate key {key!r}.", param, ctx)
+            result[key] = label
+        return result

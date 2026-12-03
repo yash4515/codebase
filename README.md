@@ -2,7 +2,7 @@
 
 Team **SKY-V** is building a task generator for **Track 1 of the Innodata Frontier AI Hackathon 2026**. The project uses Pallets' Click, a Python toolkit for building command-line interfaces. Each task asks a coding agent to add a public parameter type. For example, a command using `click.DurationSeconds()` should receive the integer `3723` when a user enters `--delay 1h2m3s`.
 
-**Status on 2 December 2026.** The generator produces five task briefs and their baseline metadata. All five have feature tests that fail for the expected reason on unmodified Click. **Retry delay** also has a reference patch that passes its 42 feature tests and Click's default regression suite locally. The other four patches, Harbor packaging, and container trial results are pending. [Validation summary](validation/summary.md)
+**Status on 3 December 2026.** All five tasks have generated briefs, baseline metadata, and verified baseline failures. **Retry delay** also passes the Harbor acceptance trials from a fresh Windows checkout. The nop run earned **0** with all 42 feature cases failing, and the oracle earned **1** with all 42 passing. All 2,434 required regression cases passed in both containers. The other four tasks still need reference patches, packaging, and container trials. [Local validation summary](validation/summary.md)
 
 ## Hackathon brief
 
@@ -74,7 +74,7 @@ The retry-delay review caught a real edge case: an input with 4,500 leading zero
 
 ## Harbor packaging and team handoff
 
-**Teammate 3 can start with retry delay.** The participant guide specifies Harbor **0.25.x**, a running Docker engine, and a self-contained task directory. The following is the target layout for each finished package. [Harbor task interface](https://docs.harborframework.com/tasks/overview)
+The retry-delay package is the verified example for the other four tasks. The participant guide specifies Harbor **0.25.x**, a running Docker engine, and a self-contained task directory. The following is the target layout for each finished package. [Harbor task interface](https://docs.harborframework.com/tasks/overview)
 
 ```text
 <task-id>/
@@ -91,7 +91,7 @@ The retry-delay review caught a real edge case: an input with 4,500 leading zero
 
 Build the Docker image at the pinned Click commit. Keep the answer patch and evaluator tests out of the agent's starting checkout. Have `solve.sh` apply the reference patch and `test.sh` run both feature and regression checks. The JSON lists identify feature cases expected to change from fail to pass and existing cases expected to pass both times. The verifier writes its numeric reward to `/logs/verifier/reward.txt`. Tests must run without credentials or external network calls.
 
-Once the package exists at `tasks/retry-delay`, install Harbor in a separate environment and run the organizer's two trials:
+To reproduce the retry-delay results, install Harbor in a separate environment and run the organizer's two trials:
 
 ```sh
 python -m pip install "harbor==0.25.*"
@@ -106,7 +106,7 @@ The **nop** agent leaves Click untouched. Expect reward **0**, with every featur
 | Generator lead | Connect reference patches, tests, and Docker assets to the generator so a fresh clone can produce all five complete packages. |
 | Teammate 1 | Deliver the remaining four reference patches against the pinned Click commit. |
 | Teammate 2 | Validate each incoming patch against its feature tests and upstream regressions. Supply the test ID lists and logs for packaging. |
-| Teammate 3 | Package retry delay first, capture nop and oracle logs, then repeat the verified workflow for the other four tasks. |
+| Teammate 3 | Repeat the verified retry-delay packaging and Docker trials for each remaining solution as it lands. |
 
 ## Submission checklist
 

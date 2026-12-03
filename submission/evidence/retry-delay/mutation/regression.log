@@ -1,0 +1,255 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x....................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 22%]
+........................................................................ [ 25%]
+........................................................................ [ 28%]
+........................................................................ [ 31%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 45%]
+........................................................................ [ 48%]
+........................................................................ [ 51%]
+........................................................................ [ 54%]
+........................................................................ [ 57%]
+........................................................................ [ 60%]
+.....................................sssssssssssssssssssss.............. [ 63%]
+....ss.................................................................. [ 66%]
+........................................................................ [ 68%]
+........................................................................ [ 71%]
+........s............FF..F....FF.F..................................F... [ 74%]
+........................................................................ [ 77%]
+........................................................................ [ 80%]
+........................................................................ [ 83%]
+........................................................................ [ 86%]
+........................................................................ [ 88%]
+........................................................................ [ 91%]
+........................................................................ [ 94%]
+........................................................................ [ 97%]
+............................................................             [100%]
+=================================== FAILURES ===================================
+___________________ test_duration_seconds_valid[1h2m3s-3723] ___________________
+
+value = '1h2m3s', expect = 3723
+
+    @pytest.mark.parametrize(
+        ("value", "expect"),
+        [
+            ("1h2m3s", 3723),
+            ("02m", 120),
+            ("1h5s", 3605),
+            ("0s", 0),
+            ("90m", 5400),
+            ("00h00m00s", 0),
+            ("0h", 0),
+            ("0m", 0),
+            ("1h", 3600),
+            ("1h2m", 3720),
+            ("2m3s", 123),
+            ("120s", 120),
+            ("1h90m100s", 9100),
+            (0, 0),
+            (3723, 3723),
+        ],
+    )
+    def test_duration_seconds_valid(value, expect):
+        param_type = click.DurationSeconds()
+        result = param_type(value)
+>       assert result == expect
+E       assert 3721 == 3723
+
+tests/test_types/test_DurationSeconds.py:29: AssertionError
+_____________________ test_duration_seconds_valid[02m-120] _____________________
+
+value = '02m', expect = 120
+
+    @pytest.mark.parametrize(
+        ("value", "expect"),
+        [
+            ("1h2m3s", 3723),
+            ("02m", 120),
+            ("1h5s", 3605),
+            ("0s", 0),
+            ("90m", 5400),
+            ("00h00m00s", 0),
+            ("0h", 0),
+            ("0m", 0),
+            ("1h", 3600),
+            ("1h2m", 3720),
+            ("2m3s", 123),
+            ("120s", 120),
+            ("1h90m100s", 9100),
+            (0, 0),
+            (3723, 3723),
+        ],
+    )
+    def test_duration_seconds_valid(value, expect):
+        param_type = click.DurationSeconds()
+        result = param_type(value)
+>       assert result == expect
+E       assert 118 == 120
+
+tests/test_types/test_DurationSeconds.py:29: AssertionError
+____________________ test_duration_seconds_valid[90m-5400] _____________________
+
+value = '90m', expect = 5400
+
+    @pytest.mark.parametrize(
+        ("value", "expect"),
+        [
+            ("1h2m3s", 3723),
+            ("02m", 120),
+            ("1h5s", 3605),
+            ("0s", 0),
+            ("90m", 5400),
+            ("00h00m00s", 0),
+            ("0h", 0),
+            ("0m", 0),
+            ("1h", 3600),
+            ("1h2m", 3720),
+            ("2m3s", 123),
+            ("120s", 120),
+            ("1h90m100s", 9100),
+            (0, 0),
+            (3723, 3723),
+        ],
+    )
+    def test_duration_seconds_valid(value, expect):
+        param_type = click.DurationSeconds()
+        result = param_type(value)
+>       assert result == expect
+E       assert 5310 == 5400
+
+tests/test_types/test_DurationSeconds.py:29: AssertionError
+____________________ test_duration_seconds_valid[1h2m-3720] ____________________
+
+value = '1h2m', expect = 3720
+
+    @pytest.mark.parametrize(
+        ("value", "expect"),
+        [
+            ("1h2m3s", 3723),
+            ("02m", 120),
+            ("1h5s", 3605),
+            ("0s", 0),
+            ("90m", 5400),
+            ("00h00m00s", 0),
+            ("0h", 0),
+            ("0m", 0),
+            ("1h", 3600),
+            ("1h2m", 3720),
+            ("2m3s", 123),
+            ("120s", 120),
+            ("1h90m100s", 9100),
+            (0, 0),
+            (3723, 3723),
+        ],
+    )
+    def test_duration_seconds_valid(value, expect):
+        param_type = click.DurationSeconds()
+        result = param_type(value)
+>       assert result == expect
+E       assert 3718 == 3720
+
+tests/test_types/test_DurationSeconds.py:29: AssertionError
+____________________ test_duration_seconds_valid[2m3s-123] _____________________
+
+value = '2m3s', expect = 123
+
+    @pytest.mark.parametrize(
+        ("value", "expect"),
+        [
+            ("1h2m3s", 3723),
+            ("02m", 120),
+            ("1h5s", 3605),
+            ("0s", 0),
+            ("90m", 5400),
+            ("00h00m00s", 0),
+            ("0h", 0),
+            ("0m", 0),
+            ("1h", 3600),
+            ("1h2m", 3720),
+            ("2m3s", 123),
+            ("120s", 120),
+            ("1h90m100s", 9100),
+            (0, 0),
+            (3723, 3723),
+        ],
+    )
+    def test_duration_seconds_valid(value, expect):
+        param_type = click.DurationSeconds()
+        result = param_type(value)
+>       assert result == expect
+E       assert 121 == 123
+
+tests/test_types/test_DurationSeconds.py:29: AssertionError
+_________________ test_duration_seconds_valid[1h90m100s-9100] __________________
+
+value = '1h90m100s', expect = 9100
+
+    @pytest.mark.parametrize(
+        ("value", "expect"),
+        [
+            ("1h2m3s", 3723),
+            ("02m", 120),
+            ("1h5s", 3605),
+            ("0s", 0),
+            ("90m", 5400),
+            ("00h00m00s", 0),
+            ("0h", 0),
+            ("0m", 0),
+            ("1h", 3600),
+            ("1h2m", 3720),
+            ("2m3s", 123),
+            ("120s", 120),
+            ("1h90m100s", 9100),
+            (0, 0),
+            (3723, 3723),
+        ],
+    )
+    def test_duration_seconds_valid(value, expect):
+        param_type = click.DurationSeconds()
+        result = param_type(value)
+>       assert result == expect
+E       assert 9010 == 9100
+
+tests/test_types/test_DurationSeconds.py:29: AssertionError
+__________________________ test_duration_seconds_cli ___________________________
+
+runner = <click.testing.CliRunner object at 0x7d92a4f9cec0>
+
+    def test_duration_seconds_cli(runner):
+        called = []
+    
+        @click.command()
+        @click.option("--delay", type=click.DurationSeconds())
+        def cli(delay):
+            called.append(delay)
+            click.echo(f"delay={delay!r}")
+    
+        res_valid = runner.invoke(cli, ["--delay", "1h2m3s"])
+        assert res_valid.exit_code == 0
+>       assert res_valid.output == "delay=3723\n"
+E       AssertionError: assert 'delay=3721\n' == 'delay=3723\n'
+E         
+E         - delay=3723
+E         ?          ^
+E         + delay=3721
+E         ?          ^
+
+tests/test_types/test_DurationSeconds.py:93: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_types/test_DurationSeconds.py::test_duration_seconds_valid[1h2m3s-3723]
+FAILED tests/test_types/test_DurationSeconds.py::test_duration_seconds_valid[02m-120]
+FAILED tests/test_types/test_DurationSeconds.py::test_duration_seconds_valid[90m-5400]
+FAILED tests/test_types/test_DurationSeconds.py::test_duration_seconds_valid[1h2m-3720]
+FAILED tests/test_types/test_DurationSeconds.py::test_duration_seconds_valid[2m3s-123]
+FAILED tests/test_types/test_DurationSeconds.py::test_duration_seconds_valid[1h90m100s-9100]
+FAILED tests/test_types/test_DurationSeconds.py::test_duration_seconds_cli - ...
+7 failed, 2476 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.65s

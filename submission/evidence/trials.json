@@ -1,0 +1,157 @@
+[
+  {
+    "task": "deployment-labels",
+    "agent": "nop",
+    "experiment": "nop",
+    "reward": 0.0,
+    "elapsed_seconds": 32.72,
+    "started_at": "2026-12-03T09:52:07.806301Z",
+    "finished_at": "2026-12-03T09:52:40.529755Z",
+    "task_checksum": "1e9c3d560236595b8ef19e88dcc9f467ed1d32af2e214a4a8b760b2f18becf85",
+    "feature_cases": {
+      "failed": 17
+    },
+    "regression_summary": "2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 6.35s"
+  },
+  {
+    "task": "report-columns",
+    "agent": "nop",
+    "experiment": "nop",
+    "reward": 0.0,
+    "elapsed_seconds": 32.74,
+    "started_at": "2026-12-03T09:52:08.388549Z",
+    "finished_at": "2026-12-03T09:52:41.126271Z",
+    "task_checksum": "40808e2bebc1cdea1332d44f1f0ff9d2f82721077d364332325a0a354c13bcea",
+    "feature_cases": {
+      "failed": 21
+    },
+    "regression_summary": "2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 6.36s"
+  },
+  {
+    "task": "retry-delay",
+    "agent": "nop",
+    "experiment": "nop",
+    "reward": 0.0,
+    "elapsed_seconds": 22.4,
+    "started_at": "2026-12-03T09:52:40.557012Z",
+    "finished_at": "2026-12-03T09:53:02.954127Z",
+    "task_checksum": "240cbf781c0b452f0b6469ade459153883cf002070f9480c262c9c958f643f74",
+    "feature_cases": {
+      "failed": 42
+    },
+    "regression_summary": "2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.97s"
+  },
+  {
+    "task": "weekday-schedule",
+    "agent": "nop",
+    "experiment": "nop",
+    "reward": 0.0,
+    "elapsed_seconds": 21.1,
+    "started_at": "2026-12-03T09:52:41.150596Z",
+    "finished_at": "2026-12-03T09:53:02.253792Z",
+    "task_checksum": "1152cf70cda5a8596b978ef0ea1472337b9d862d14b1914fb4aed03ba114aae1",
+    "feature_cases": {
+      "failed": 22
+    },
+    "regression_summary": "2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.84s"
+  },
+  {
+    "task": "worker-port-span",
+    "agent": "nop",
+    "experiment": "nop",
+    "reward": 0.0,
+    "elapsed_seconds": 19.8,
+    "started_at": "2026-12-03T09:53:02.280441Z",
+    "finished_at": "2026-12-03T09:53:22.079605Z",
+    "task_checksum": "080f26950633bb0c491916865e87389e8604593f3528e055ab135fd4bb0f0dd3",
+    "feature_cases": {
+      "failed": 23
+    },
+    "regression_summary": "2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.81s"
+  },
+  {
+    "task": "deployment-labels",
+    "agent": "oracle",
+    "experiment": "oracle",
+    "reward": 1.0,
+    "elapsed_seconds": 23.67,
+    "started_at": "2026-12-03T09:53:30.500815Z",
+    "finished_at": "2026-12-03T09:53:54.173139Z",
+    "task_checksum": "1e9c3d560236595b8ef19e88dcc9f467ed1d32af2e214a4a8b760b2f18becf85",
+    "feature_cases": {
+      "passed": 17
+    },
+    "regression_summary": "2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.71s"
+  },
+  {
+    "task": "report-columns",
+    "agent": "oracle",
+    "experiment": "oracle",
+    "reward": 1.0,
+    "elapsed_seconds": 23.83,
+    "started_at": "2026-12-03T09:53:31.032603Z",
+    "finished_at": "2026-12-03T09:53:54.859484Z",
+    "task_checksum": "40808e2bebc1cdea1332d44f1f0ff9d2f82721077d364332325a0a354c13bcea",
+    "feature_cases": {
+      "passed": 21
+    },
+    "regression_summary": "2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.70s"
+  },
+  {
+    "task": "retry-delay",
+    "agent": "oracle",
+    "experiment": "oracle",
+    "reward": 1.0,
+    "elapsed_seconds": 22.08,
+    "started_at": "2026-12-03T09:53:54.234121Z",
+    "finished_at": "2026-12-03T09:54:16.312808Z",
+    "task_checksum": "240cbf781c0b452f0b6469ade459153883cf002070f9480c262c9c958f643f74",
+    "feature_cases": {
+      "passed": 42
+    },
+    "regression_summary": "2483 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.41s"
+  },
+  {
+    "task": "weekday-schedule",
+    "agent": "oracle",
+    "experiment": "oracle",
+    "reward": 1.0,
+    "elapsed_seconds": 22.19,
+    "started_at": "2026-12-03T09:53:54.883281Z",
+    "finished_at": "2026-12-03T09:54:17.077857Z",
+    "task_checksum": "1152cf70cda5a8596b978ef0ea1472337b9d862d14b1914fb4aed03ba114aae1",
+    "feature_cases": {
+      "passed": 22
+    },
+    "regression_summary": "2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.34s"
+  },
+  {
+    "task": "worker-port-span",
+    "agent": "oracle",
+    "experiment": "oracle",
+    "reward": 1.0,
+    "elapsed_seconds": 22.48,
+    "started_at": "2026-12-03T09:54:16.362153Z",
+    "finished_at": "2026-12-03T09:54:38.838022Z",
+    "task_checksum": "080f26950633bb0c491916865e87389e8604593f3528e055ab135fd4bb0f0dd3",
+    "feature_cases": {
+      "passed": 23
+    },
+    "regression_summary": "2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.30s"
+  },
+  {
+    "task": "retry-delay",
+    "agent": "oracle",
+    "experiment": "mutation",
+    "reward": 0.0,
+    "elapsed_seconds": 23.75,
+    "started_at": "2026-12-03T09:54:49.170509Z",
+    "finished_at": "2026-12-03T09:55:12.924234Z",
+    "task_checksum": "6e893df860c1056c60198a23c2a0c67f542c3b1286339c9242fb71ef40a4183a",
+    "feature_cases": {
+      "failed": 8,
+      "passed": 34
+    },
+    "regression_summary": "7 failed, 2476 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.65s"
+  }
+]

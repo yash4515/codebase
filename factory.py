@@ -6,6 +6,7 @@ import subprocess
 
 from profiles import PROFILES, Profile
 from packaging_inputs import package_files
+from variations import make_rule
 
 
 ROOT = Path(__file__).resolve().parent
@@ -61,7 +62,7 @@ must continue to pass the repository's regression tests.
 """
 
 
-def generate(repo: Path, output: Path, selected: list[Profile]) -> None:
+def generate(repo: Path, output: Path, selected: list[Profile], batch: int | None = None) -> None:
     if git(repo, "rev-parse", "HEAD") != COMMIT:
         raise ValueError(f"Check out Click {RELEASE} at {COMMIT} first.")
     if git(repo, "status", "--porcelain"):
@@ -75,13 +76,22 @@ def generate(repo: Path, output: Path, selected: list[Profile]) -> None:
         if profile.name in public_api:
             raise ValueError(f"{profile.name} already appears in the baseline public API.")
         task = output / profile.slug
-        files.update({task / name: text for name, text in package_files(ROOT, repo, profile).items()})
+        rule = make_rule(profile, batch) if batch is not None else None
+        files.update({task / name: text for name, text in package_files(ROOT, repo, profile, rule).items()})
         files[task / "instruction.md"] = instructions(profile)
+        if rule is not None:
+            files[task / "instruction.md"] += (
+                f"\n## Optional behavior\n\nAccept the keyword-only constructor flag "
+                f"`{rule.flag}=False`. When enabled, apply the following rule after conversion. "
+                f"{rule.requirement} The default behavior follows the examples above.\n"
+            )
         files[task / "task.toml"] = (
             'schema_version = "1.4"\n\n[metadata]\n'
             f'repository = "{REPOSITORY}"\nbase_commit = "{COMMIT}"\n'
             f'license = "BSD-3-Clause"\ntask_id = "{profile.slug}"\n'
         )
+        if batch is not None:
+            files[task / "task.toml"] += f"batch = {batch}\n"
 
     for path, content in files.items():
         if path.exists() and path.read_text(encoding="utf-8") != content:
@@ -102,9 +112,11 @@ def main() -> None:
     command.add_argument("--repo", type=Path, default=ROOT / "upstream" / "click")
     command.add_argument("--out", type=Path, default=ROOT / "tasks")
     command.add_argument("--task", choices=[p.slug for p in PROFILES], help="generate one task (default: all five)")
+    command.add_argument("--batch", type=int, help="synthesize a repeatable batch of feature-rule variants")
     args = cli.parse_args()
     try:
-        generate(args.repo, args.out, [p for p in PROFILES if args.task in (None, p.slug)])
+        output = args.out / f"batch-{args.batch}" if args.batch is not None else args.out
+        generate(args.repo, output, [p for p in PROFILES if args.task in (None, p.slug)], args.batch)
     except (OSError, ValueError) as error:
         cli.exit(1, f"Generation failed: {error}\n")
 

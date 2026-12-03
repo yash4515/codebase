@@ -1,6 +1,6 @@
 # Validation Report: `retry-delay` (`click.DurationSeconds`)
 
-- **Generated (UTC):** 2026-12-02T09:48:28Z
+- **Generated (UTC):** 2026-12-03T09:52:38Z
 - **Click Version / Commit:** `8.5.1` (`cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`)
 - **Solution Patch Present:** `True`
 - **Overall Status:** **PASSED**
@@ -9,9 +9,9 @@
 
 | Check | Status | Exit Code | Summary |
 | --- | --- | --- | --- |
-| Pre-patch feature tests | `FAIL_AS_EXPECTED` | `1` | 42 failed in 0.41s |
-| Post-patch feature tests | `PASS` | `0` | 42 passed in 0.16s |
-| Click regression suite | `PASS` | `0` | 2400 passed, 107 skipped, 31000 deselected, 1 xfailed in 15.99s |
+| Pre-patch feature tests | `FAIL_AS_EXPECTED` | `1` | 42 failed in 0.21s |
+| Post-patch feature tests | `PASS` | `0` | 42 passed in 0.14s |
+| Click regression suite | `PASS` | `0` | 2400 passed, 107 skipped, 31000 deselected, 1 xfailed in 8.28s |
 
 ## Recorded Outputs
 
@@ -147,14 +147,14 @@ FAILED tasks/retry-delay/tests/test_DurationSeconds.py::test_duration_seconds_in
 FAILED tasks/retry-delay/tests/test_DurationSeconds.py::test_duration_seconds_invalid[1.5h]
 FAILED tasks/retry-delay/tests/test_DurationSeconds.py::test_duration_seconds_invalid[1_0s]
 FAILED tasks/retry-delay/tests/test_DurationSeconds.py::test_duration_seconds_cli
-42 failed in 0.41s
+42 failed in 0.21s
 ```
 
 ### 2. Post-patch Feature Tests
 Command: `PYTHONPATH=<click>/src python -m pytest -p no:asyncio --tb=line -q tasks/retry-delay/tests -p feature_evidence --feature-type DurationSeconds --feature-evidence patched.json`
 ```text
 ..........................................                               [100%]
-42 passed in 0.16s
+42 passed in 0.14s
 ```
 
 ### 3. Click Regression Suite (Post-patch)
@@ -195,5 +195,5 @@ Command: `PYTHONPATH=src python -m pytest -p no:asyncio -q`
 ........................................................................ [ 94%]
 ........................................................................ [ 97%]
 ............................................................             [100%]
-2400 passed, 107 skipped, 31000 deselected, 1 xfailed in 15.99s
+2400 passed, 107 skipped, 31000 deselected, 1 xfailed in 8.28s
 ```

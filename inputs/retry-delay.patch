@@ -1,0 +1,204 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..7fa1736 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -56,6 +56,7 @@ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
++from .types import DurationSeconds as DurationSeconds
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..43eb814 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -4,6 +4,7 @@ import abc
+ import collections.abc as cabc
+ import enum
+ import os
++import re
+ import stat
+ import sys
+ import typing as t
+@@ -590,6 +591,52 @@ class DateTime(ParamType[datetime]):
+         return "DateTime"
+ 
+ 
++_DURATION_RE = re.compile(
++    r"(?:(?P<hours>[0-9]+)h)?(?:(?P<minutes>[0-9]+)m)?(?:(?P<seconds>[0-9]+)s)?",
++    re.ASCII,
++)
++
++
++class DurationSeconds(ParamType[int]):
++    """Convert a human-readable duration string into an integer number of
++    seconds.
++
++    Accepts one or more ASCII unsigned integers with lowercase units ``h``,
++    ``m``, or ``s`` in strictly descending order (any subset of units may be
++    omitted). Minutes and seconds may exceed 59, and leading zeroes are
++    allowed.
++    """
++
++    name = "duration"
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> int:
++        if isinstance(value, int) and not isinstance(value, bool):
++            if value >= 0:
++                return int(value)
++        elif isinstance(value, str) and value:
++            match = _DURATION_RE.fullmatch(value)
++            if match is not None:
++                # Decimal parses long strings exactly, including padded components,
++                # without changing the interpreter's integer-string conversion limit.
++                from decimal import Decimal
++
++                hours, minutes, seconds = (
++                    int(Decimal(component)) for component in match.groups(default="0")
++                )
++                return hours * 3600 + minutes * 60 + seconds
++
++        self.fail(
++            _("{value!r} is not a valid duration.").format(value=value),
++            param,
++            ctx,
++        )
++
++    def __repr__(self) -> str:
++        return "DurationSeconds()"
++
++
+ class _NumberParamTypeBase(
+     ParamType[_ValueT_co], t.Generic[_ValueT_contra, _ValueT_co]
+ ):
+diff --git a/tests/test_info_dict.py b/tests/test_info_dict.py
+index 58babcc..d52ad58 100644
+--- a/tests/test_info_dict.py
++++ b/tests/test_info_dict.py
+@@ -121,6 +121,11 @@ HELLO_GROUP = (
+             {"param_type": "DateTime", "name": "datetime", "formats": ["%Y-%m-%d"]},
+             id="DateTime ParamType",
+         ),
++        pytest.param(
++            click.DurationSeconds(),
++            {"param_type": "DurationSeconds", "name": "duration"},
++            id="DurationSeconds ParamType",
++        ),
+         pytest.param(*INT_PARAM_TYPE, id="INT ParamType"),
+         pytest.param(
+             click.IntRange(0, 10, clamp=True),
+diff --git a/tests/test_types/test_DurationSeconds.py b/tests/test_types/test_DurationSeconds.py
+new file mode 100644
+index 0000000..621efb8
+--- /dev/null
++++ b/tests/test_types/test_DurationSeconds.py
+@@ -0,0 +1,105 @@
++import pytest
++
++import click
++
++
++@pytest.mark.parametrize(
++    ("value", "expect"),
++    [
++        ("1h2m3s", 3723),
++        ("02m", 120),
++        ("1h5s", 3605),
++        ("0s", 0),
++        ("90m", 5400),
++        ("00h00m00s", 0),
++        ("0h", 0),
++        ("0m", 0),
++        ("1h", 3600),
++        ("1h2m", 3720),
++        ("2m3s", 123),
++        ("120s", 120),
++        ("1h90m100s", 9100),
++        (0, 0),
++        (3723, 3723),
++    ],
++)
++def test_duration_seconds_valid(value, expect):
++    param_type = click.DurationSeconds()
++    result = param_type(value)
++    assert result == expect
++    assert type(result) is int
++    assert param_type.convert(value, None, None) == expect
++    assert param_type(result) == expect
++
++
++def test_duration_seconds_none():
++    param_type = click.DurationSeconds()
++    assert param_type(None) is None
++
++
++@pytest.mark.parametrize(
++    "value",
++    [
++        "",
++        "1s2m",
++        "2m1m",
++        "1h1h",
++        "2m1h",
++        "3s1h",
++        "15",
++        "0",
++        "1h2",
++        "-3s",
++        "+3s",
++        "1h-2m",
++        " 2m",
++        "2m ",
++        "1h 2m",
++        "1 h",
++        "2m\n",
++        "\t2m",
++        "1H",
++        "2M",
++        "3S",
++        "٣s",
++        "h",
++        "m",
++        "s",
++        "1_0s",
++        "1.5h",
++        -1,
++        True,
++        False,
++        1.5,
++    ],
++)
++def test_duration_seconds_invalid(value):
++    param_type = click.DurationSeconds()
++    with pytest.raises(click.BadParameter):
++        param_type(value)
++
++
++def test_duration_seconds_cli(runner):
++    called = []
++
++    @click.command()
++    @click.option("--delay", type=click.DurationSeconds())
++    def cli(delay):
++        called.append(delay)
++        click.echo(f"delay={delay!r}")
++
++    res_valid = runner.invoke(cli, ["--delay", "1h2m3s"])
++    assert res_valid.exit_code == 0
++    assert res_valid.output == "delay=3723\n"
++    assert called == [3723]
++    assert type(called[-1]) is int
++
++    res_default = runner.invoke(cli, [])
++    assert res_default.exit_code == 0
++    assert res_default.output == "delay=None\n"
++    assert called == [3723, None]
++
++    res_invalid = runner.invoke(cli, ["--delay", "1s2m"])
++    assert res_invalid.exit_code == 2
++    assert "--delay" in res_invalid.output
++    assert called == [3723, None]

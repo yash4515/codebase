@@ -1,0 +1,110 @@
+[
+  {
+    "task": "deployment-labels",
+    "trial": "nop",
+    "started_at": "2026-12-03T10:09:08.562179Z",
+    "finished_at": "2026-12-03T10:34:17.699150Z",
+    "checksum": "bd7ac2ef0dd16c85e5aa637d4769f813f038d123f3e26dbb37899cbdeb804474",
+    "reward": null,
+    "exception": "VerifierTimeoutError"
+  },
+  {
+    "task": "report-columns",
+    "trial": "nop",
+    "started_at": "2026-12-03T10:09:09.134299Z",
+    "finished_at": "2026-12-03T10:34:16.562850Z",
+    "checksum": "2162c32de42552230a651b6c2127ad576c4895d592ae3b391d52fb82ac139d5d",
+    "reward": null,
+    "exception": "VerifierTimeoutError"
+  },
+  {
+    "task": "retry-delay",
+    "trial": "nop",
+    "started_at": "2026-12-03T10:34:16.622718Z",
+    "finished_at": "2026-12-03T10:34:43.621953Z",
+    "checksum": "4ab6a16d1197042b5ae3b2b798e677ed0d3e87ee9e6a8c9fee8d649dcb549bf3",
+    "reward": 0.0,
+    "exception": null
+  },
+  {
+    "task": "weekday-schedule",
+    "trial": "nop",
+    "started_at": "2026-12-03T10:34:17.743710Z",
+    "finished_at": "2026-12-03T10:34:42.305811Z",
+    "checksum": "67b8c360ab118eb2d523e87267e60461726d0daa5cc964ff6606f39f60977f5e",
+    "reward": 0.0,
+    "exception": null
+  },
+  {
+    "task": "worker-port-span",
+    "trial": "nop",
+    "started_at": "2026-12-03T10:34:42.424094Z",
+    "finished_at": "2026-12-03T10:35:05.602532Z",
+    "checksum": "2423e75ab2b3ac28a5adf782c5fc416d4989d5570089bd250d983bb7f899d0f1",
+    "reward": 0.0,
+    "exception": null
+  },
+  {
+    "task": "deployment-labels",
+    "trial": "oracle",
+    "started_at": "2026-12-03T10:35:17.129785Z",
+    "finished_at": "2026-12-03T10:35:46.245014Z",
+    "checksum": "bd7ac2ef0dd16c85e5aa637d4769f813f038d123f3e26dbb37899cbdeb804474",
+    "reward": 1.0,
+    "exception": null
+  },
+  {
+    "task": "report-columns",
+    "trial": "oracle",
+    "started_at": "2026-12-03T10:35:18.064413Z",
+    "finished_at": "2026-12-03T10:35:47.016158Z",
+    "checksum": "2162c32de42552230a651b6c2127ad576c4895d592ae3b391d52fb82ac139d5d",
+    "reward": 1.0,
+    "exception": null
+  },
+  {
+    "task": "retry-delay",
+    "trial": "oracle",
+    "started_at": "2026-12-03T10:35:46.304022Z",
+    "finished_at": "2026-12-03T10:36:10.205536Z",
+    "checksum": "4ab6a16d1197042b5ae3b2b798e677ed0d3e87ee9e6a8c9fee8d649dcb549bf3",
+    "reward": 1.0,
+    "exception": null
+  },
+  {
+    "task": "weekday-schedule",
+    "trial": "oracle",
+    "started_at": "2026-12-03T10:35:47.074621Z",
+    "finished_at": "2026-12-03T10:36:10.980303Z",
+    "checksum": "67b8c360ab118eb2d523e87267e60461726d0daa5cc964ff6606f39f60977f5e",
+    "reward": 1.0,
+    "exception": null
+  },
+  {
+    "task": "worker-port-span",
+    "trial": "oracle",
+    "started_at": "2026-12-03T10:36:10.294060Z",
+    "finished_at": "2026-12-03T10:36:33.288170Z",
+    "checksum": "2423e75ab2b3ac28a5adf782c5fc416d4989d5570089bd250d983bb7f899d0f1",
+    "reward": 1.0,
+    "exception": null
+  },
+  {
+    "task": "deployment-labels",
+    "trial": "retry-nop",
+    "started_at": "2026-12-03T16:27:36.142316Z",
+    "finished_at": "2026-12-03T16:28:27.611730Z",
+    "checksum": "bd7ac2ef0dd16c85e5aa637d4769f813f038d123f3e26dbb37899cbdeb804474",
+    "reward": 0.0,
+    "exception": null
+  },
+  {
+    "task": "report-columns",
+    "trial": "retry-nop",
+    "started_at": "2026-12-03T16:28:49.224866Z",
+    "finished_at": "2026-12-03T16:29:23.777665Z",
+    "checksum": "2162c32de42552230a651b6c2127ad576c4895d592ae3b391d52fb82ac139d5d",
+    "reward": 0.0,
+    "exception": null
+  }
+]

@@ -1,0 +1,40 @@
+class DurationSeconds(ParamType[int]):
+    """Convert a human-readable duration string into an integer number of
+    seconds.
+
+    Accepts one or more ASCII unsigned integers with lowercase units ``h``,
+    ``m``, or ``s`` in strictly descending order (any subset of units may be
+    omitted). Minutes and seconds may exceed 59, and leading zeroes are
+    allowed.
+    """
+
+    name = "duration"
+
+    def convert(
+        self, value: t.Any, param: Parameter | None, ctx: Context | None
+    ) -> int:
+        if isinstance(value, int) and not isinstance(value, bool):
+            if value >= 0:
+                return int(value)
+        elif isinstance(value, str) and value:
+            import re
+
+            match = re.fullmatch(r"(?:([0-9]+)h)?(?:([0-9]+)m)?(?:([0-9]+)s)?", value)
+            if match is not None:
+                # Decimal parses long strings exactly, including padded components,
+                # without changing the interpreter's integer-string conversion limit.
+                from decimal import Decimal
+
+                hours, minutes, seconds = (
+                    int(Decimal(component)) for component in match.groups(default="0")
+                )
+                return hours * 3600 + minutes * 60 + seconds
+
+        self.fail(
+            _("{value!r} is not a valid duration.").format(value=value),
+            param,
+            ctx,
+        )
+
+    def __repr__(self) -> str:
+        return "DurationSeconds()"

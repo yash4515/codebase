@@ -1,0 +1,254 @@
+FF..F...FF..F.F..........................F                               [100%]
+=================================== FAILURES ===================================
+___________________ test_duration_seconds_valid[1h2m3s-3723] ___________________
+
+raw = '1h2m3s', expected = 3723
+
+    @pytest.mark.parametrize(
+        ("raw", "expected"),
+        [
+            ("1h2m3s", 3723),
+            ("02m", 120),
+            ("1h5s", 3605),
+            ("0s", 0),
+            ("90m", 5400),
+            ("0h", 0),
+            ("00m", 0),
+            ("1h", 3600),
+            ("1h2m", 3720),
+            ("2m3s", 123),
+            ("120s", 120),
+            ("00h00m00s", 0),
+            ("1h90m100s", 9100),
+            pytest.param("0" * 4500 + "1s", 1, id="long-leading-zeroes"),
+            pytest.param("1" + "0" * 4500 + "m", 60 * 10**4500, id="long-minute-count"),
+        ],
+    )
+    def test_duration_seconds_valid(raw, expected):
+        param_type = click.DurationSeconds()
+        result = param_type(raw)
+>       assert result == expected
+E       assert 3721 == 3723
+
+/tests/test_DurationSeconds.py:35: AssertionError
+_____________________ test_duration_seconds_valid[02m-120] _____________________
+
+raw = '02m', expected = 120
+
+    @pytest.mark.parametrize(
+        ("raw", "expected"),
+        [
+            ("1h2m3s", 3723),
+            ("02m", 120),
+            ("1h5s", 3605),
+            ("0s", 0),
+            ("90m", 5400),
+            ("0h", 0),
+            ("00m", 0),
+            ("1h", 3600),
+            ("1h2m", 3720),
+            ("2m3s", 123),
+            ("120s", 120),
+            ("00h00m00s", 0),
+            ("1h90m100s", 9100),
+            pytest.param("0" * 4500 + "1s", 1, id="long-leading-zeroes"),
+            pytest.param("1" + "0" * 4500 + "m", 60 * 10**4500, id="long-minute-count"),
+        ],
+    )
+    def test_duration_seconds_valid(raw, expected):
+        param_type = click.DurationSeconds()
+        result = param_type(raw)
+>       assert result == expected
+E       assert 118 == 120
+
+/tests/test_DurationSeconds.py:35: AssertionError
+____________________ test_duration_seconds_valid[90m-5400] _____________________
+
+raw = '90m', expected = 5400
+
+    @pytest.mark.parametrize(
+        ("raw", "expected"),
+        [
+            ("1h2m3s", 3723),
+            ("02m", 120),
+            ("1h5s", 3605),
+            ("0s", 0),
+            ("90m", 5400),
+            ("0h", 0),
+            ("00m", 0),
+            ("1h", 3600),
+            ("1h2m", 3720),
+            ("2m3s", 123),
+            ("120s", 120),
+            ("00h00m00s", 0),
+            ("1h90m100s", 9100),
+            pytest.param("0" * 4500 + "1s", 1, id="long-leading-zeroes"),
+            pytest.param("1" + "0" * 4500 + "m", 60 * 10**4500, id="long-minute-count"),
+        ],
+    )
+    def test_duration_seconds_valid(raw, expected):
+        param_type = click.DurationSeconds()
+        result = param_type(raw)
+>       assert result == expected
+E       assert 5310 == 5400
+
+/tests/test_DurationSeconds.py:35: AssertionError
+____________________ test_duration_seconds_valid[1h2m-3720] ____________________
+
+raw = '1h2m', expected = 3720
+
+    @pytest.mark.parametrize(
+        ("raw", "expected"),
+        [
+            ("1h2m3s", 3723),
+            ("02m", 120),
+            ("1h5s", 3605),
+            ("0s", 0),
+            ("90m", 5400),
+            ("0h", 0),
+            ("00m", 0),
+            ("1h", 3600),
+            ("1h2m", 3720),
+            ("2m3s", 123),
+            ("120s", 120),
+            ("00h00m00s", 0),
+            ("1h90m100s", 9100),
+            pytest.param("0" * 4500 + "1s", 1, id="long-leading-zeroes"),
+            pytest.param("1" + "0" * 4500 + "m", 60 * 10**4500, id="long-minute-count"),
+        ],
+    )
+    def test_duration_seconds_valid(raw, expected):
+        param_type = click.DurationSeconds()
+        result = param_type(raw)
+>       assert result == expected
+E       assert 3718 == 3720
+
+/tests/test_DurationSeconds.py:35: AssertionError
+____________________ test_duration_seconds_valid[2m3s-123] _____________________
+
+raw = '2m3s', expected = 123
+
+    @pytest.mark.parametrize(
+        ("raw", "expected"),
+        [
+            ("1h2m3s", 3723),
+            ("02m", 120),
+            ("1h5s", 3605),
+            ("0s", 0),
+            ("90m", 5400),
+            ("0h", 0),
+            ("00m", 0),
+            ("1h", 3600),
+            ("1h2m", 3720),
+            ("2m3s", 123),
+            ("120s", 120),
+            ("00h00m00s", 0),
+            ("1h90m100s", 9100),
+            pytest.param("0" * 4500 + "1s", 1, id="long-leading-zeroes"),
+            pytest.param("1" + "0" * 4500 + "m", 60 * 10**4500, id="long-minute-count"),
+        ],
+    )
+    def test_duration_seconds_valid(raw, expected):
+        param_type = click.DurationSeconds()
+        result = param_type(raw)
+>       assert result == expected
+E       assert 121 == 123
+
+/tests/test_DurationSeconds.py:35: AssertionError
+_________________ test_duration_seconds_valid[1h90m100s-9100] __________________
+
+raw = '1h90m100s', expected = 9100
+
+    @pytest.mark.parametrize(
+        ("raw", "expected"),
+        [
+            ("1h2m3s", 3723),
+            ("02m", 120),
+            ("1h5s", 3605),
+            ("0s", 0),
+            ("90m", 5400),
+            ("0h", 0),
+            ("00m", 0),
+            ("1h", 3600),
+            ("1h2m", 3720),
+            ("2m3s", 123),
+            ("120s", 120),
+            ("00h00m00s", 0),
+            ("1h90m100s", 9100),
+            pytest.param("0" * 4500 + "1s", 1, id="long-leading-zeroes"),
+            pytest.param("1" + "0" * 4500 + "m", 60 * 10**4500, id="long-minute-count"),
+        ],
+    )
+    def test_duration_seconds_valid(raw, expected):
+        param_type = click.DurationSeconds()
+        result = param_type(raw)
+>       assert result == expected
+E       assert 9010 == 9100
+
+/tests/test_DurationSeconds.py:35: AssertionError
+________________ test_duration_seconds_valid[long-minute-count] ________________
+
+raw = '100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000...000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000m'
+expected = <int instance with roughly 4502 digits (limit at 4300) at 0x5a912993eb40>
+
+    @pytest.mark.parametrize(
+        ("raw", "expected"),
+        [
+            ("1h2m3s", 3723),
+            ("02m", 120),
+            ("1h5s", 3605),
+            ("0s", 0),
+            ("90m", 5400),
+            ("0h", 0),
+            ("00m", 0),
+            ("1h", 3600),
+            ("1h2m", 3720),
+            ("2m3s", 123),
+            ("120s", 120),
+            ("00h00m00s", 0),
+            ("1h90m100s", 9100),
+            pytest.param("0" * 4500 + "1s", 1, id="long-leading-zeroes"),
+            pytest.param("1" + "0" * 4500 + "m", 60 * 10**4500, id="long-minute-count"),
+        ],
+    )
+    def test_duration_seconds_valid(raw, expected):
+        param_type = click.DurationSeconds()
+        result = param_type(raw)
+>       assert result == expected
+E       assert <int instance with roughly 4502 digits (limit at 4300) at 0x5a912995a5b0> == <int instance with roughly 4502 digits (limit at 4300) at 0x5a912993eb40>
+
+/tests/test_DurationSeconds.py:35: AssertionError
+__________________________ test_duration_seconds_cli ___________________________
+
+runner = <click.testing.CliRunner object at 0x7358fa663230>
+
+    def test_duration_seconds_cli(runner):
+        seen = []
+    
+        @click.command()
+        @click.option("--delay", type=click.DurationSeconds())
+        def cli(delay):
+            seen.append(delay)
+            click.echo(f"delay={delay!r}")
+    
+        res_valid = runner.invoke(cli, ["--delay", "1h2m3s"])
+        assert res_valid.exit_code == 0
+>       assert res_valid.output == "delay=3723\n"
+E       AssertionError: assert 'delay=3721\n' == 'delay=3723\n'
+E         
+E         - delay=3723
+E         ?          ^
+E         + delay=3721
+E         ?          ^
+
+/tests/test_DurationSeconds.py:94: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_DurationSeconds.py::test_duration_seconds_valid[1h2m3s-3723]
+FAILED ../tests/test_DurationSeconds.py::test_duration_seconds_valid[02m-120]
+FAILED ../tests/test_DurationSeconds.py::test_duration_seconds_valid[90m-5400]
+FAILED ../tests/test_DurationSeconds.py::test_duration_seconds_valid[1h2m-3720]
+FAILED ../tests/test_DurationSeconds.py::test_duration_seconds_valid[2m3s-123]
+FAILED ../tests/test_DurationSeconds.py::test_duration_seconds_valid[1h90m100s-9100]
+FAILED ../tests/test_DurationSeconds.py::test_duration_seconds_valid[long-minute-count]
+FAILED ../tests/test_DurationSeconds.py::test_duration_seconds_cli - Assertio...
+8 failed, 34 passed in 0.07s
